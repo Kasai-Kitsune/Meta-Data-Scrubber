@@ -4,6 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="color-scheme" content="dark" />
+<meta name="referrer" content="no-referrer" />
+<meta name="description" content="PhosphorCrush: shrink PNG, JPEG, WebP and HEIC images in your browser. No uploads." />
 <title>PhosphorCrush — Local Image Size Reducer</title>
 <style>
 :root{
@@ -109,6 +111,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-visibl
 .field{margin:0 0 18px}
 .field label{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px;color:#bfffc9;font-size:12px;text-transform:uppercase;letter-spacing:.035em}
 .field small,.note{color:var(--muted);display:block;margin-top:4px;font-size:10px;line-height:1.45;text-transform:none;letter-spacing:0}
+.field.check label{display:block;justify-content:flex-start}
+.field.check.isMuted{opacity:.5}
 output{color:var(--accent);text-shadow:0 0 9px rgba(89,255,139,.45)}
 select,input[type=number]{width:100%;background:#020905;color:var(--text);border:1px solid #205e33;border-radius:1px;padding:9px;box-shadow:inset 0 0 12px #000}
 select:hover{border-color:#32954f}
@@ -148,6 +152,7 @@ code{color:#b8ff55;background:#07150b;padding:1px 4px;border:1px solid #174a27}
 .progress{height:3px;border-radius:0;background:#0c2917;overflow:hidden;margin-top:8px}
 .bar{height:100%;background:var(--accent);width:0;transition:width .2s;box-shadow:0 0 9px var(--accent)}
 .empty{color:var(--muted);text-align:center;padding:24px}
+.notice{margin-top:12px;padding:10px 12px;border:1px solid #6a5521;background:rgba(255,204,99,.055);color:var(--warn);font-size:11px;line-height:1.55}
 .footer{margin-top:16px;color:#52795b;font-size:10px;border-top:1px solid #174727;padding-top:12px;text-transform:uppercase;letter-spacing:.035em}
 .pill{display:inline-block;border:1px solid #255c35;padding:2px 7px;border-radius:1px;margin-right:5px;color:#85c693;background:#041009}
 .pill::before{content:"✓ ";color:var(--accent)}
@@ -182,7 +187,7 @@ code{color:#b8ff55;background:#07150b;padding:1px 4px;border:1px solid #174a27}
       <div class="field"><label for="format"><span>Output</span></label><select id="format"><option value="auto">Auto — WebP for smallest result</option><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG (lossless; may be larger)</option></select></div>
       <div class="field"><label for="target"><span>Target reduction</span><output id="targetOut">55%</output></label><input id="target" type="range" min="10" max="80" value="55" step="1"><small>Best effort; visual-quality floor always wins.</small></div>
       <div class="field"><label for="floor"><span>Quality floor</span><output id="floorOut">78%</output></label><input id="floor" type="range" min="60" max="95" value="78" step="1"><small>Higher means fewer visible changes, but larger files.</small></div>
-      <div class="field check"><input type="checkbox" id="keepSmaller" checked><label for="keepSmaller"><span>Never return a larger file</span><small>Keep the original if re-encoding does not help.</small></label></div>
+      <div class="field check"><input type="checkbox" id="keepSmaller" checked><label for="keepSmaller"><span>Never return a larger file</span><small id="keepSmallerNote">Keep the original if re-encoding does not help.</small></label></div>
       <div class="field check"><input type="checkbox" id="alpha" checked><label for="alpha"><span>Preserve transparency</span><small>JPEG will be avoided for transparent images.</small></label></div>
 
       <div class="paletteBlock">
@@ -205,7 +210,8 @@ code{color:#b8ff55;background:#07150b;padding:1px 4px;border:1px solid #174a27}
     <div class="resultsHead"><div><h2>Results</h2><div class="summary" id="summary"></div></div><div class="actions"><button class="btn secondary" id="clear">Clear</button><button class="btn" id="downloadAll" disabled>Download all</button></div></div>
     <div class="list" id="list"></div>
   </section>
-  <div class="footer"><span class="pill">No uploads</span><span class="pill">No tracking</span><span class="pill">Dimensions preserved</span> Results vary by image content and the browser's encoder; already-optimized images may not reach the selected target.</div>
+  <p class="notice hidden" id="notice" role="status"></p>
+  <div class="footer"><span class="pill">No uploads</span><span class="pill">No tracking</span><span class="pill">Dimensions preserved</span> Animated images (GIF, APNG, animated WebP) are rejected. Results vary by image content and the browser's encoder; already-optimized images may not reach the selected target.</div>
 </main>
 <script>
 'use strict';
@@ -230,16 +236,38 @@ async function saveBlob(blob, filename){
 }
 // Fallback for older Android System WebView builds lacking crypto.randomUUID.
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
-const els={drop:$('#drop'),pick:$('#pick'),files:$('#files'),format:$('#format'),target:$('#target'),targetOut:$('#targetOut'),floor:$('#floor'),floorOut:$('#floorOut'),keepSmaller:$('#keepSmaller'),alpha:$('#alpha'),paletteEnabled:$('#paletteEnabled'),paletteControls:$('#paletteControls'),paletteSize:$('#paletteSize'),paletteSizeOut:$('#paletteSizeOut'),dither:$('#dither'),results:$('#results'),list:$('#list'),summary:$('#summary'),clear:$('#clear'),downloadAll:$('#downloadAll'),sampleSettings:$('#sampleSettings')};
+const els={drop:$('#drop'),pick:$('#pick'),files:$('#files'),format:$('#format'),target:$('#target'),targetOut:$('#targetOut'),floor:$('#floor'),floorOut:$('#floorOut'),keepSmaller:$('#keepSmaller'),keepSmallerNote:$('#keepSmallerNote'),alpha:$('#alpha'),paletteEnabled:$('#paletteEnabled'),paletteControls:$('#paletteControls'),paletteSize:$('#paletteSize'),paletteSizeOut:$('#paletteSizeOut'),dither:$('#dither'),results:$('#results'),list:$('#list'),summary:$('#summary'),notice:$('#notice'),clear:$('#clear'),downloadAll:$('#downloadAll'),sampleSettings:$('#sampleSettings')};
 let records=[];
 const fmt=n=>n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:`${(n/1048576).toFixed(2)} MB`;
 const esc=s=>s.replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const extFor=t=>t==='image/jpeg'?'jpg':t==='image/png'?'png':'webp';
 const baseName=n=>n.replace(/\.[^.]+$/,'');
 const isHeic=f=>/\.(heic|heif)$/i.test(f.name)||/image\/hei[cf]/i.test(f.type);
+const supportedFile=f=>/\.(png|jpe?g|webp|heic|heif)$/i.test(f.name)||/^image\/(png|jpeg|webp|hei[cf])$/i.test(f.type);
+// Reject animated WebP, APNG and GIF: re-encoding would keep only the first frame.
+async function isAnimatedImage(file){
+  const name=file.name.toLowerCase(),isWebp=/\.webp$/.test(name)||file.type==='image/webp',isPng=/\.png$/.test(name)||file.type==='image/png';
+  if(!isWebp&&!isPng)return false;
+  const h=new Uint8Array(await file.slice(0,1048576).arrayBuffer());
+  const tag=o=>String.fromCharCode(h[o]||0,h[o+1]||0,h[o+2]||0,h[o+3]||0);
+  if(isWebp){if(tag(0)!=='RIFF'||tag(8)!=='WEBP')return false;return tag(12)==='VP8X'&&!!(h[20]&2)}
+  for(let i=8;i+8<=h.length;){const n=((h[i]<<24)|(h[i+1]<<16)|(h[i+2]<<8)|h[i+3])>>>0,t=tag(i+4);if(t==='acTL')return true;if(t==='IDAT'||t==='IEND')break;i+=12+n}
+  return false;
+}
 function setRanges(){els.targetOut.value=els.target.value+'%';els.floorOut.value=els.floor.value+'%'}
 els.target.oninput=els.floor.oninput=setRanges; setRanges();
-function setPaletteUI(){const enabled=els.paletteEnabled.checked;els.paletteSize.disabled=!enabled;els.dither.disabled=!enabled;els.paletteControls.classList.toggle('isLocked',!enabled);els.paletteControls.setAttribute('aria-disabled',String(!enabled));els.paletteSizeOut.value=els.paletteSize.value}
+function setPaletteUI(){
+  const enabled=els.paletteEnabled.checked;
+  els.paletteSize.disabled=!enabled;els.dither.disabled=!enabled;
+  els.paletteControls.classList.toggle('isLocked',!enabled);
+  els.paletteControls.setAttribute('aria-disabled',String(!enabled));
+  els.paletteSizeOut.value=els.paletteSize.value;
+  // The original cannot be kept after palette reduction, so do not offer a false promise
+  els.keepSmaller.disabled=enabled;
+  els.keepSmaller.closest('.check').classList.toggle('isMuted',enabled);
+  if(enabled){if(els.keepSmaller.checked)els.keepSmaller.dataset.wasChecked='1';els.keepSmaller.checked=false;els.keepSmallerNote.textContent='Not applied while palette reduction is on.'}
+  else{if(els.keepSmaller.dataset.wasChecked==='1'){els.keepSmaller.checked=true;delete els.keepSmaller.dataset.wasChecked}els.keepSmallerNote.textContent='Keep the original if re-encoding does not help.'}
+}
 els.paletteEnabled.onchange=setPaletteUI;
 els.paletteSize.oninput=()=>{els.paletteSizeOut.value=els.paletteSize.value};
 setPaletteUI();
@@ -251,7 +279,7 @@ els.drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();els.f
 els.drop.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
 els.files.onchange=()=>{addFiles([...els.files.files]);els.files.value=''};
 els.sampleSettings.onclick=e=>{e.stopPropagation();els.target.value=45;els.floor.value=84;els.format.value='auto';setRanges()};
-els.clear.onclick=()=>{records.forEach(r=>{if(r.url)URL.revokeObjectURL(r.url);if(r.originalUrl)URL.revokeObjectURL(r.originalUrl)});records=[];render()};
+els.clear.onclick=()=>{records.forEach(r=>{if(r.url)URL.revokeObjectURL(r.url);if(r.originalUrl)URL.revokeObjectURL(r.originalUrl)});records=[];els.notice.classList.add('hidden');els.notice.textContent='';render()};
 els.downloadAll.onclick=async()=>{
   const targets=records.filter(x=>x.done&&x.output);
   if(!targets.length)return;
@@ -259,8 +287,12 @@ els.downloadAll.onclick=async()=>{
     els.downloadAll.disabled=true;
     els.downloadAll.textContent='Bundling ZIP…';
     const JSZip=await loadJSZip();
-    const zip=new JSZip();
-    targets.forEach(r=>zip.file(r.outputName,r.output));
+    const zip=new JSZip(),used=new Set();
+    targets.forEach(r=>{
+      let name=r.outputName,k=name.toLowerCase(),i=2,m=name.match(/^(.*?)(\.[^.]+)?$/);
+      while(used.has(k)){name=`${m[1]} (${i++})${m[2]||''}`;k=name.toLowerCase()}
+      used.add(k);zip.file(name,r.output);
+    });
     const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
     await saveBlob(blob,'phosphorcrush-batch.zip');
     els.downloadAll.textContent='Download all';
@@ -309,13 +341,38 @@ function mapPaletteBayer(data,w,h,palette){const cache=new Map(),levels=Math.max
 function mapPaletteFloyd(data,w,h,palette){const cache=new Map();let current=new Float32Array((w+2)*3),next=new Float32Array((w+2)*3);for(let y=0;y<h;y++){for(let x=0;x<w;x++){const i=(y*w+x)*4,e=(x+1)*3;if(data[i+3]===0)continue;const r=clampByte(data[i]+current[e]),g=clampByte(data[i+1]+current[e+1]),b=clampByte(data[i+2]+current[e+2]),p=nearestPaletteColor(r,g,b,palette,cache);data[i]=p[0];data[i+1]=p[1];data[i+2]=p[2];const errors=[r-p[0],g-p[1],b-p[2]];for(let ch=0;ch<3;ch++){const error=errors[ch];current[e+3+ch]+=error*7/16;next[e-3+ch]+=error*3/16;next[e+ch]+=error*5/16;next[e+3+ch]+=error/16}}current=next;next=new Float32Array((w+2)*3)}}
 function reducePalette(ctx,w,h,maxColors,method){const image=ctx.getImageData(0,0,w,h),palette=makePalette(image.data,maxColors);if(method==='floyd')mapPaletteFloyd(image.data,w,h,palette);else if(method==='bayer')mapPaletteBayer(image.data,w,h,palette);else mapPaletteNone(image.data,palette);ctx.putImageData(image,0,0);return palette.length}
 
-async function compress(file,rec){rec.status='Decoding';render();const img=await decode(file);const w=img.width||img.naturalWidth,h=img.height||img.naturalHeight;if(!w||!h)throw new Error('Image dimensions are unavailable.');const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{alpha:true,willReadFrequently:true});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,w,h);if(img.close)img.close();const hasAlpha=canvasHasAlpha(ctx,w,h);
+async function compress(file,rec){rec.status='Decoding';render();if(await isAnimatedImage(file))throw new Error('Animated images are not supported. Use a static image.');const img=await decode(file);const w=img.width||img.naturalWidth,h=img.height||img.naturalHeight;if(!w||!h)throw new Error('Image dimensions are unavailable.');const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{alpha:true,willReadFrequently:true});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,w,h);if(img.close)img.close();const hasAlpha=canvasHasAlpha(ctx,w,h);
 const paletteEnabled=els.paletteEnabled.checked,paletteSize=Number(els.paletteSize.value),dither=els.dither.value;if(paletteEnabled){rec.status=`Reducing palette to at most ${paletteSize} colors`;rec.width=w;rec.height=h;render();rec.paletteColors=reducePalette(ctx,w,h,paletteSize,dither);rec.dither=dither}
 const type=chooseType(file,hasAlpha);rec.status='Finding the smallest clean result';rec.width=w;rec.height=h;render();let out;
 if(type==='image/png'){out=await toBlob(c,type)}else{const targetBytes=file.size*(1-Number(els.target.value)/100),floor=Number(els.floor.value)/100;let lo=floor,hi=.96,best=await toBlob(c,type,hi);for(let i=0;i<8;i++){const q=(lo+hi)/2;const b=await toBlob(c,type,q);if(b.size<=targetBytes){best=b;lo=q}else{hi=q;if(b.size<best.size)best=b}}const floorBlob=await toBlob(c,type,floor);if(best.size>targetBytes&&floorBlob.size<best.size)best=floorBlob;out=best}
-let keptOriginal=false;if(els.keepSmaller.checked&&out.size>=file.size&&!isHeic(file)&&!paletteEnabled){out=file;keptOriginal=true}rec.output=out;rec.type=out.type||file.type;rec.outputName=keptOriginal?file.name:`${baseName(file.name)}-compressed.${extFor(rec.type)}`;rec.url=URL.createObjectURL(out);rec.originalUrl=URL.createObjectURL(file);rec.saved=1-out.size/file.size;const baseStatus=keptOriginal?'Original kept — re-encoding was not smaller':(rec.saved>=Number(els.target.value)/100?'Target reached':'Quality floor protected the image');const ditherLabel=rec.dither==='floyd'?'Floyd–Steinberg':rec.dither==='bayer'?'4×4 Bayer':'no dithering';rec.status=rec.paletteColors?`${baseStatus} • ${rec.paletteColors} palette colors • ${ditherLabel}`:baseStatus;rec.done=true;render()}
-async function addFiles(files){const valid=files.filter(f=>f.type.startsWith('image/')||/\.(png|jpe?g|webp|heic|heif)$/i.test(f.name));for(const file of valid){const rec={id:uid(),file,done:false,error:false,status:'Queued'};records.push(rec);render();try{await compress(file,rec)}catch(e){rec.done=true;rec.error=true;rec.status=e.message||String(e);render()}}}
-function render(){els.results.classList.toggle('hidden',records.length===0);const good=records.filter(r=>r.done&&r.output);const original=good.reduce((s,r)=>s+r.file.size,0),now=good.reduce((s,r)=>s+r.output.size,0);els.summary.textContent=good.length?`${good.length} complete • ${fmt(original)} → ${fmt(now)} • ${Math.max(0,(1-now/original)*100).toFixed(1)}% smaller`:records.length?`${records.length} image${records.length===1?'':'s'} queued or processing`:'';els.downloadAll.disabled=!good.length;els.list.innerHTML=records.map(r=>{const pct=r.done&&!r.error?Math.max(0,Math.round(r.saved*100)):0;const thumb=r.url||r.originalUrl||'';return `<article class="item"><div>${thumb?`<img class="thumb" src="${thumb}" alt="">`:`<div class="thumb"></div>`}</div><div><div class="name" title="${esc(r.file.name)}">${esc(r.file.name)}</div><div class="meta"><span>${fmt(r.file.size)}</span>${r.output?`<span>→ ${fmt(r.output.size)}</span><span class="${r.saved>=0?'saving':'loss'}">${r.saved>=0?pct+'% smaller':Math.abs(pct)+'% larger'}</span>`:''}${r.width?`<span>${r.width}×${r.height}</span>`:''}${r.paletteColors?`<span>${r.paletteColors} colors</span>`:''}</div><div class="status">${r.error?'Error: ':''}${esc(r.status)}</div>${!r.done?`<div class="progress"><div class="bar" style="width:${r.status==='Queued'?8:r.status==='Decoding'?35:75}%"></div></div>`:''}</div><div class="itemActions">${r.output?`<button class="iconBtn" data-id="${r.id}">Download</button>`:''}${r.done?`<button class="iconBtn danger" data-rm="${r.id}">Remove</button>`:''}</div></article>`}).join('');els.list.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>download(records.find(r=>r.id===b.dataset.id)));els.list.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removeRecord(b.dataset.rm))}
+let keptOriginal=false;if(els.keepSmaller.checked&&out.size>=file.size&&!isHeic(file)&&!paletteEnabled){out=file;keptOriginal=true}rec.output=out;rec.type=out.type||file.type;rec.outputName=keptOriginal?file.name:`${baseName(file.name)}-compressed.${extFor(rec.type)}`;rec.url=URL.createObjectURL(out);rec.originalUrl=URL.createObjectURL(file);rec.saved=file.size?1-out.size/file.size:0;const targetRatio=Number(els.target.value)/100;const baseStatus=keptOriginal?'Original kept — re-encoding was not smaller':rec.saved<-0.0005?'Output is larger than the original':rec.saved>=targetRatio?'Target reached':type==='image/png'?'PNG is lossless — target reduction was not reached':'Quality floor protected the image';const ditherLabel=rec.dither==='floyd'?'Floyd–Steinberg':rec.dither==='bayer'?'4×4 Bayer':'no dithering';rec.status=rec.paletteColors?`${baseStatus} • ${rec.paletteColors} palette colors • ${ditherLabel}`:baseStatus;rec.done=true;render()}
+async function addFiles(files){
+  const rejected=files.filter(f=>!supportedFile(f));
+  if(rejected.length){els.notice.textContent=`Skipped ${rejected.length} unsupported file(s): ${rejected.map(f=>f.name).join(', ')}. Supported: PNG, JPG/JPEG, WebP, HEIC/HEIF.`;els.notice.classList.remove('hidden')}
+  else{els.notice.classList.add('hidden');els.notice.textContent=''}
+  const valid=files.filter(supportedFile);
+  for(const file of valid){const rec={id:uid(),file,done:false,error:false,status:'Queued'};records.push(rec);render();try{await compress(file,rec)}catch(e){rec.done=true;rec.error=true;rec.status=e.message||String(e);render()}}
+}
+function render(){
+  els.results.classList.toggle('hidden',records.length===0);
+  const good=records.filter(r=>r.done&&r.output),failed=records.filter(r=>r.error).length,pending=records.filter(r=>!r.done).length;
+  const original=good.reduce((s,r)=>s+r.file.size,0),now=good.reduce((s,r)=>s+r.output.size,0);
+  const bits=[];
+  if(good.length)bits.push(`${good.length} complete`);
+  if(failed)bits.push(`${failed} failed`);
+  if(pending)bits.push(`${pending} queued`);
+  if(good.length&&original){const ratio=1-now/original,pct=Math.abs(ratio*100).toFixed(1);bits.push(`${fmt(original)} → ${fmt(now)}`,ratio>=0?`${pct}% smaller`:`${pct}% larger`)}
+  els.summary.textContent=bits.join(' • ');
+  els.downloadAll.disabled=!good.length;
+  els.list.innerHTML=records.map(r=>{
+    const pct=r.done&&!r.error?Math.round(Math.abs(r.saved||0)*100):0;
+    const delta=r.output?(r.saved>0.0005?`<span class="saving">${pct}% smaller</span>`:r.saved<-0.0005?`<span class="loss">${pct}% larger</span>`:'<span>no size change</span>'):'';
+    const thumb=r.url||r.originalUrl||'';
+    return `<article class="item"><div>${thumb?`<img class="thumb" src="${thumb}" alt="">`:`<div class="thumb"></div>`}</div><div><div class="name" title="${esc(r.file.name)}">${esc(r.file.name)}</div><div class="meta"><span>${fmt(r.file.size)}</span>${r.output?`<span>→ ${fmt(r.output.size)}</span>${delta}`:''}${r.width?`<span>${r.width}×${r.height}</span>`:''}${r.paletteColors?`<span>${r.paletteColors} colors</span>`:''}</div><div class="status">${r.error?'Error: ':''}${esc(r.status)}</div>${!r.done?`<div class="progress"><div class="bar" style="width:${r.status==='Queued'?8:r.status==='Decoding'?35:75}%"></div></div>`:''}</div><div class="itemActions">${r.output?`<button class="iconBtn" data-id="${r.id}">Download</button>`:''}${r.done?`<button class="iconBtn danger" data-rm="${r.id}">Remove</button>`:''}</div></article>`;
+  }).join('');
+  els.list.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>download(records.find(r=>r.id===b.dataset.id)));
+  els.list.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removeRecord(b.dataset.rm));
+}
 </script>
 </body>
 </html>
