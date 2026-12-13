@@ -4,25 +4,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Meta Data Scrubber</title>
 <style>
-:root{color-scheme:dark;--bg:#091017;--card:#111c27;--card2:#162431;--text:#eef7f5;--muted:#9eb0b8;--line:#2a3c49;--accent:#65e6b6;--soft:#143b30;--warn:#ffd080;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#14372f 0,transparent 28%),var(--bg);color:var(--text)}main,header,footer{width:min(900px,calc(100% - 30px));margin:auto}header{padding:42px 0 24px}h1{font-size:clamp(2.2rem,7vw,4rem);letter-spacing:-.06em;line-height:.95;margin:.25rem 0 1rem}.tag{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.15em}.sub,.muted,small{color:var(--muted)}.privacy{display:flex;gap:10px;align-items:center;margin-bottom:16px;color:var(--muted)}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--soft)}.card{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:23px;margin:0 0 16px;box-shadow:0 18px 50px #0005}h2{font-size:1.05rem;margin:0 0 16px}.supported{display:grid;grid-template-columns:1fr 1fr;gap:20px}.supported p{margin:.35rem 0;color:var(--muted)}summary{cursor:pointer;font-weight:750;color:var(--text)}details p{color:var(--muted);line-height:1.5}.drop{min-height:180px;border:2px dashed var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;cursor:pointer;padding:20px}.drop:hover,.drop.drag{border-color:var(--accent);background:var(--soft)}.drop input{position:absolute;opacity:0;width:1px;height:1px}.icon{font-size:1.6rem;color:var(--accent)}.files{max-height:280px;overflow:auto}.file{display:flex;justify-content:space-between;gap:16px;margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:11px;background:#0002}.file>div{overflow-wrap:anywhere}.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mode{display:flex;gap:12px;border:1px solid var(--line);border-radius:13px;padding:15px;cursor:pointer}.mode:has(input:checked){border-color:var(--accent);background:var(--soft)}.mode input,fieldset input,.retain input{accent-color:var(--accent)}.mode strong,.mode small{display:block}.mode small{margin-top:5px;line-height:1.4}.explain{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}.warn{color:var(--warn)!important}.row{display:flex;justify-content:space-between;align-items:center;gap:15px}.retain{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;cursor:pointer}.retain small{display:block;margin-top:3px}.settings{display:grid;grid-template-columns:1fr 1.4fr;gap:22px}.settings.off{opacity:.4;pointer-events:none}.range{display:flex;gap:12px;align-items:center;margin-top:10px}.range input{width:100%;accent-color:var(--accent)}fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}legend{margin-bottom:10px}.preview{padding:12px;border:1px solid var(--line);border-radius:10px;background:#0002;overflow:hidden}.preview code{overflow-wrap:anywhere}.actions{display:flex;gap:11px;margin:20px 0}button,.button{font:inherit;font-weight:750;border-radius:10px;padding:11px 17px;border:1px solid var(--line);cursor:pointer;text-decoration:none;text-align:center}.primary{background:var(--accent);border-color:var(--accent);color:#04130d}.ghost{background:transparent;color:var(--text)}button:disabled{opacity:.4;cursor:not-allowed}progress{width:100%;accent-color:var(--accent)}pre{max-height:130px;overflow:auto;white-space:pre-wrap;color:var(--muted);font-size:.75rem}dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px}dt{color:var(--muted);overflow-wrap:anywhere}dd{margin:0;overflow-wrap:anywhere}.notice{padding:12px;border:1px solid #8b6d30;border-radius:10px;color:var(--warn);background:#503b171f;white-space:pre-wrap}.hidden{display:none!important}footer{font-size:.78rem;color:var(--muted);padding:16px 0 44px}@media(max-width:650px){.supported,.modes,.settings{grid-template-columns:1fr}.actions{flex-direction:column}.actions>*{width:100%}dl{grid-template-columns:1fr}.file{flex-direction:column}}
+:root{color-scheme:dark;--bg:#091017;--card:#111c27;--card2:#162431;--text:#eef7f5;--muted:#9eb0b8;--line:#2a3c49;--accent:#65e6b6;--soft:#143b30;--warn:#ffd080;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#14372f 0,transparent 28%),var(--bg);color:var(--text)}main,header,footer{width:min(900px,calc(100% - 30px));margin:auto}header{padding:42px 0 24px}h1{font-size:clamp(2.2rem,7vw,4rem);letter-spacing:-.06em;line-height:.95;margin:.25rem 0 1rem}.tag{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.15em}.sub,.muted,small{color:var(--muted)}.privacy{display:flex;gap:10px;align-items:center;margin-bottom:16px;color:var(--muted)}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--soft)}.card{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:23px;margin:0 0 16px;box-shadow:0 18px 50px #0005}h2{font-size:1.05rem;margin:0 0 16px}.supported{display:grid;grid-template-columns:1fr 1fr;gap:20px}.supported p{margin:.35rem 0;color:var(--muted)}summary{cursor:pointer;font-weight:750;color:var(--text)}details p{color:var(--muted);line-height:1.5}.drop{min-height:180px;border:2px dashed var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;cursor:pointer;padding:20px}.drop:hover,.drop.drag{border-color:var(--accent);background:var(--soft)}.drop input{position:absolute;opacity:0;width:1px;height:1px}.icon{font-size:1.6rem;color:var(--accent)}.files{max-height:280px;overflow:auto}.file{display:flex;justify-content:space-between;gap:16px;margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:11px;background:#0002}.file>div{overflow-wrap:anywhere}.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modes+.retain{margin-top:14px}.mode{display:flex;gap:12px;border:1px solid var(--line);border-radius:13px;padding:15px;cursor:pointer}.mode:has(input:checked){border-color:var(--accent);background:var(--soft)}.mode input,fieldset input,.retain input{accent-color:var(--accent)}.mode strong,.mode small{display:block}.mode small{margin-top:5px;line-height:1.4}.explain{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}.warn{color:var(--warn)!important}.row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.retain{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;cursor:pointer}.retain small{display:block;margin-top:3px}.settings{display:grid;grid-template-columns:1fr 1.4fr;gap:22px}.settings.off{opacity:.4;pointer-events:none}.range{display:flex;gap:12px;align-items:center;margin-top:10px}.range input{width:100%;accent-color:var(--accent)}fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}legend{margin-bottom:10px}.preview{padding:12px;border:1px solid var(--line);border-radius:10px;background:#0002;overflow:hidden}.preview code{overflow-wrap:anywhere}.actions{display:flex;gap:11px;margin:20px 0}button,.button{font:inherit;font-weight:750;border-radius:10px;padding:11px 17px;border:1px solid var(--line);cursor:pointer;text-decoration:none;text-align:center}.primary{background:var(--accent);border-color:var(--accent);color:#04130d}.ghost{background:transparent;color:var(--text)}button:disabled{opacity:.4;cursor:not-allowed}progress{width:100%;accent-color:var(--accent)}pre{max-height:130px;overflow:auto;white-space:pre-wrap;color:var(--muted);font-size:.75rem}dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px}dt{color:var(--muted);overflow-wrap:anywhere}dd{margin:0;overflow-wrap:anywhere}.notice{padding:12px;border:1px solid #8b6d30;border-radius:10px;color:var(--warn);background:#503b171f;white-space:pre-wrap}.metaIntro{margin:0 0 14px;color:var(--muted);font-size:.86rem;line-height:1.5}.metaPickWrap{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:.84rem;min-width:0}.metaPickWrap select{max-width:100%;min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}.metaHead{flex-wrap:wrap;margin-bottom:6px}.metaHead h2{margin:0}.metaBody{display:grid;gap:12px}.metaGroup{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0002}.metaGroup h3{font-size:.88rem;margin:0 0 9px;color:var(--text)}.metaRows{display:grid;gap:7px}.metaRow{display:grid;grid-template-columns:minmax(105px,.8fr) minmax(0,1.7fr) auto;gap:10px;align-items:start;font-size:.84rem}.metaKey{color:var(--muted)}.metaVal{overflow-wrap:anywhere;color:var(--text)}.metaChip{font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px solid;border-radius:999px;padding:2px 7px;white-space:nowrap;justify-self:end;color:var(--muted)}.metaChip.remove{color:var(--warn);border-color:#8b6d30;background:#503b171f}.metaChip.keep{color:var(--accent);border-color:#2a6b55;background:#143b30}.metaChip.info{color:var(--muted);border-color:var(--line);background:#0002}.metaEmpty{color:var(--muted);font-size:.84rem;margin:0}.metaNote{color:var(--muted);font-size:.78rem;line-height:1.45;margin:9px 0 0}.progressActions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0}#cancelBatch{padding:7px 12px;font-size:.8rem}.hidden{display:none!important}footer{font-size:.78rem;color:var(--muted);padding:16px 0 44px}@media(max-width:650px){.supported,.modes,.settings{grid-template-columns:1fr}.actions{flex-direction:column}.actions>*{width:100%}dl{grid-template-columns:1fr}.file{flex-direction:column}.metaRow{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.metaKey,.metaVal{grid-column:1}.metaChip{grid-column:2;grid-row:1/3;align-self:center;justify-self:end}.progressActions{justify-content:flex-start}}
 </style>
 </head>
 <body>
 <header><div class="tag">DESIGNED FOR PRIVACY</div><h1>Meta Data Scrubber</h1><p class="sub">Strip common media metadata and replace the filename; without uploading the file.</p></header>
 <main>
 <div class="privacy"><span class="dot"></span><strong>Local processing</strong><span>No accounts, analytics, or file uploads.</span></div>
-<section class="card supported"><div><h2>Currently supported</h2><p><b>Images:</b> PNG, JPG/JPEG, WebP, HEIC/HEIF → PNG</p><p><b>Documents:</b> PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP</p></div><details><summary>Not currently supported</summary><p>DNG/RAW, GIF, animated PNG (APNG), animated WebP, video, audio, archives, and uncommon containers. Video and audio require ffmpeg, which is not bundled or fetched. Unsupported files are rejected rather than reported as clean.</p></details></section>
+<section class="card supported"><div><h2>Currently supported</h2><p><b>Images:</b> PNG, JPG/JPEG, WebP, HEIC/HEIF (HEIC → PNG)</p><p><b>Documents:</b> PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP</p></div><details><summary>Not currently supported</summary><p>DNG/RAW, GIF, animated PNG (APNG), animated WebP, video, audio, archives, and uncommon containers. Video and audio require ffmpeg, which is not bundled or fetched. Unsupported files are rejected rather than reported as clean.</p></details></section>
 <section class="card"><h2>1. Choose files</h2><label id="drop" class="drop"><input id="pick" type="file" accept="*/*" multiple><span class="icon">↓</span><b>Drop files here or click to browse</b><small>Select one or many. Each file is cleaned separately. Multiple files download as one zip. No artificial size limit; browser/device memory is the practical limit.</small></label><div id="file" class="files hidden"></div></section>
-<section class="card"><h2>2. Cleaning mode</h2><div class="modes"><label class="mode"><input type="radio" name="mode" value="standard" checked><span><strong>Standard</strong><small>Fresh image export. Document metadata is cleared where possible.</small></span></label><label class="mode"><input type="radio" name="mode" value="maximum"><span><strong>Maximum</strong><small>Fresh image export at higher quality. Slower; file size may increase.</small></span></label></div><details class="explain"><summary>How it works</summary><p><b>Images (incl. HEIC):</b> visible pixels are decoded and written to a new image. HEIC is converted to PNG (preserves transparency). EXIF and similar metadata are not intentionally copied.</p><p><b>Documents:</b> For PDF, author/title/etc. are cleared. Office/ODF files are unzipped, metadata XML files are removed, and comment/revision author names are blanked, then repacked.</p><p class="warn">This tool does not claim universal removal of every unknown proprietary structure. It reports the operation it actually performed.</p></details></section>
-<section class="card"><div class="row"><h2>3. Filename</h2><button id="refresh" class="ghost" type="button">New preview</button></div><label class="retain"><input id="retain" type="checkbox"><span><b>Retain file name</b><small>Keeps each original name instead of replacing it with a random one. Original names can themselves reveal information.</small></span></label><div id="randomOpts" class="settings"><label>Length<div class="range"><input id="length" type="range" min="4" max="128" value="24"><output id="lengthOut">24</output></div></label><fieldset><legend>Characters</legend><label><input id="lower" type="checkbox" checked> a–z</label><label><input id="upper" type="checkbox" checked> A–Z</label><label><input id="nums" type="checkbox" checked> 0–9</label><label><input id="symbols" type="checkbox"> Safe symbols <code>_-!@#$%&amp;+=</code></label></fieldset></div><p class="preview"><code id="preview">—</code></p><small>The extension is kept, or corrected when the output format differs (HEIC becomes .png). This is a cleaner, not a general converter.</small></section>
+<section class="card" id="metaCard"><div class="row metaHead"><h2>2. Metadata preview</h2><span id="metaStatus" class="muted" aria-live="polite">No file selected</span></div><p class="metaIntro">This shows the metadata fields this tool can see in the selected file. Nothing is uploaded.</p><label id="metaPickWrap" class="metaPickWrap hidden">Preview file <select id="metaFile"></select></label><div id="metaBody" class="metaBody"><p class="metaEmpty">Select a file to see its metadata.</p></div></section>
+<section class="card"><h2>3. Cleaning mode</h2><div class="modes"><label class="mode"><input type="radio" name="mode" value="standard" checked><span><strong>Standard</strong><small>Fresh image export. Document metadata is cleared where possible.</small></span></label><label class="mode"><input type="radio" name="mode" value="maximum"><span><strong>Maximum</strong><small>Fresh image export at higher quality. Slower; file size may increase.</small></span></label></div><label class="retain"><input id="keepCustomXml" type="checkbox"><span><b>Keep customXml parts</b><small>customXml can hold content controls and data bindings. Removing it cleans more, but can break the document. Keep it for complex Office files.</small></span></label><details class="explain"><summary>How it works</summary><p><b>Images (incl. HEIC):</b> visible pixels are decoded and written to a new image. HEIC is converted to PNG (preserves transparency). PNG/WebP transparency is kept, and the result says when transparent pixels were found. EXIF and similar metadata are not intentionally copied.</p><p><b>Documents:</b> For PDF, author/title/etc. are cleared. Office/ODF files are unzipped, metadata XML files are removed, and comment/revision author names are blanked, then repacked. customXml is removed by default; the keep option preserves it. Signature parts are kept and reported.</p><p class="warn">This tool does not claim universal removal of every unknown proprietary structure. It reports the operation it actually performed.</p></details></section>
+<section class="card"><div class="row"><h2>4. Filename</h2><button id="refresh" class="ghost" type="button">New preview</button></div><label class="retain"><input id="retain" type="checkbox"><span><b>Retain file name</b><small>Keeps each original name instead of replacing it with a random one. Original names can themselves reveal information.</small></span></label><div id="randomOpts" class="settings"><label>Length<div class="range"><input id="length" type="range" min="4" max="128" value="24"><output id="lengthOut">24</output></div></label><fieldset><legend>Characters</legend><label><input id="lower" type="checkbox" checked> a–z</label><label><input id="upper" type="checkbox" checked> A–Z</label><label><input id="nums" type="checkbox" checked> 0–9</label><label><input id="symbols" type="checkbox"> Safe symbols <code>_-!@#$%&amp;+=</code></label></fieldset></div><p class="preview"><code id="preview">—</code></p><small>The extension is kept, or corrected when the output format differs (HEIC becomes .png). This is a cleaner, not a general converter.</small></section>
 <section class="card"><details><summary>Advanced local option</summary><p><label><input id="hash" type="checkbox"> Calculate SHA-256 fingerprints</label></p><small>Off by default. Fingerprints are shown locally only.</small></details></section>
 <div class="actions"><button id="clean" class="primary" disabled>Clean file</button><button id="clear" class="ghost">Clear</button></div>
-<section id="progressCard" class="card hidden"><div class="row"><h2>Processing</h2><span id="progressText">Preparing…</span></div><progress id="bar" max="100" value="0"></progress><pre id="log"></pre></section>
+<section id="progressCard" class="card hidden"><div class="row"><h2>Processing</h2><div class="progressActions"><span id="progressText">Preparing…</span><button id="cancelBatch" class="ghost hidden" type="button">Cancel batch</button></div></div><progress id="bar" max="100" value="0"></progress><pre id="log"></pre></section>
 <section id="result" class="card hidden"><h2 id="resultTitle">Processed locally</h2><p id="resultSub" class="muted"></p><dl id="details"></dl><div id="warning" class="notice hidden"></div><div class="actions"><a id="download" class="button primary" download>Download cleaned file</a><button id="discard" class="ghost">Discard result</button></div></section>
 </main>
 <footer>This entire interface is one HTML file. For HEIC, PDF, Office documents and zip downloads the required libraries are fetched from CDN when needed. The selected media files are never uploaded.</footer>
 <script type="module">
-const $=s=>document.querySelector(s), pick=$('#pick'), drop=$('#drop'), clean=$('#clean'); let chosen=[],outUrl=null,outBlob=null,outName=null,pBase=0,pSpan=100,pPrefix='';
+const $=s=>document.querySelector(s), pick=$('#pick'), drop=$('#drop'), clean=$('#clean'); let chosen=[],outUrl=null,outBlob=null,outName=null,pBase=0,pSpan=100,pPrefix='',metaToken=0,cancelRequested=false,processing=false;
 // --- Median (GoNative) WebView download shim ---------------------------------
 // In a Median app, <a download> is ignored and blob: URLs can't be saved, so
 // downloads arrive with generic names. We route through the Median JS bridge,
@@ -76,17 +77,20 @@ function preview(){
   }catch(e){$('#preview').textContent=e.message}
 }
 function discard(){if(outUrl)URL.revokeObjectURL(outUrl);outUrl=null;outBlob=null;outName=null;$('#result').classList.add('hidden')}
-function setFiles(list){
+function setFiles(list){if(processing)return;
   discard();chosen=Array.from(list||[]);
-  if(!chosen.length){$('#file').classList.add('hidden');$('#file').innerHTML='';clean.disabled=true;clean.textContent='Clean file';preview();return}
+  if(!chosen.length){$('#file').classList.add('hidden');$('#file').innerHTML='';clean.disabled=true;clean.textContent='Clean file';preview();resetMeta();return}
   $('#file').classList.remove('hidden');
   $('#file').innerHTML=chosen.map(f=>{let i=info(f);return i?`<div class="file"><div><b>${esc(f.name)}</b><br><small>${i[2]} detected automatically</small></div><span>${bytes(f.size)}</span></div>`:`<div class="file"><div><b>Unsupported file</b><br><small>${esc(f.name)}</small></div><span>${bytes(f.size)}</span></div>`}).join('');
   const ok=chosen.filter(info).length;
   clean.disabled=!ok;clean.textContent=ok>1?`Clean ${ok} files`:'Clean file';
+  const first=chosen.findIndex(info),metaIndex=first<0?0:first;
+  updateMetaPicker(metaIndex);scanMeta(metaIndex);
   preview();
 }
 pick.onchange=()=>setFiles(pick.files);['dragenter','dragover'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('drag')}));['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('drag')}));drop.addEventListener('drop',e=>setFiles(e.dataTransfer.files));
 $('#length').oninput=()=>{$('#lengthOut').value=$('#length').value;preview()};['lower','upper','nums','symbols','retain'].forEach(x=>$('#'+x).onchange=preview);$('#refresh').onclick=preview;preview();
+$('#metaFile').onchange=()=>scanMeta(+$('#metaFile').value);$('#keepCustomXml').onchange=()=>{const f=chosen[+$('#metaFile').value],i=f&&info(f);if(i&&i[0]==='document')scanMeta(+$('#metaFile').value)};
 // Progress for one file is scaled into its slice of the whole batch
 function prog(n,t){$('#progressCard').classList.remove('hidden');$('#bar').value=pBase+n*pSpan/100;$('#progressText').textContent=pPrefix+t}function log(t){$('#log').textContent=($('#log').textContent+'\n'+t).trim().split('\n').slice(-10).join('\n')}
 async function hash(b){let d=await crypto.subtle.digest('SHA-256',await b.arrayBuffer());return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -100,6 +104,18 @@ async function isAnimated(f,e){
   if(e==='webp'){if(tag(0)!=='RIFF'||tag(8)!=='WEBP')return false;return tag(12)==='VP8X'&&!!(h[20]&2)}
   // APNG: the acTL chunk must appear before the first IDAT chunk
   for(let i=8;i+8<=h.length;){const n=((h[i]<<24)|(h[i+1]<<16)|(h[i+2]<<8)|h[i+3])>>>0,t=tag(i+4);if(t==='acTL')return true;if(t==='IDAT'||t==='IEND')break;i+=12+n}
+  return false;
+}
+// True when a sampled pixel is not fully opaque. Large images are sampled to bound memory use.
+function hasTransparency(ctx,w,h){
+  const max=1000000,scale=Math.min(1,Math.sqrt(max/(w*h)));
+  if(scale===1){const d=ctx.getImageData(0,0,w,h).data;for(let i=3;i<d.length;i+=4)if(d[i]<255)return true;return false}
+  const sw=Math.max(1,Math.floor(w*scale)),sh=Math.max(1,Math.floor(h*scale));
+  const c=document.createElement('canvas');c.width=sw;c.height=sh;
+  const x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(ctx.canvas,0,0,sw,sh);
+  const d=x.getImageData(0,0,sw,sh).data;
+  for(let i=3;i<d.length;i+=4)if(d[i]<255)return true;
   return false;
 }
 async function imageClean(f,i){
@@ -122,18 +138,25 @@ async function imageClean(f,i){
   let x=c.getContext('2d',{alpha:i[1]!=='image/jpeg'});
   if(i[1]==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
   x.drawImage(bm,0,0);bm.close();
+  let transparent=false;
+  if(i[1]!=='image/jpeg'){try{transparent=hasTransparency(x,c.width,c.height)}catch(err){}}
   prog(60,'Writing fresh image…');
   let q=mode()==='maximum'?.98:.92,
       b=await new Promise((r,j)=>c.toBlob(v=>v?r(v):j(Error('Browser could not encode this image.')),i[1],q));
   c.width=c.height=1;
   const written={'image/jpeg':'JPEG','image/png':'PNG','image/webp':'WebP'}[b.type]||'image';
-  return {blob:b,op:`Decoded pixels and wrote a fresh ${written} image`,warn:''};
+  let warn='';
+  if(transparent){
+    const keeps=b.type==='image/png'||b.type==='image/webp';
+    warn=keeps?`Transparent pixels were found. The ${written} output keeps them.`:`Transparent pixels were found. The ${written} output cannot store transparency, so they may have been filled.`;
+  }
+  return {blob:b,op:`Decoded pixels and wrote a fresh ${written} image`,warn};
 }
 
 
 
 // ---- document cleaning (PDF & Office/ODF) ----
-async function documentClean(f,i){
+async function documentClean(f,i,keepCustomXml){
   let e=ext(f.name);
   if(e==='pdf'){
     prog(10,'Loading PDF…');
@@ -170,16 +193,11 @@ async function documentClean(f,i){
       }
     });
     // A rewrite invalidates signatures. Report them instead of leaving a false "clean" claim.
-    let signed=false;
-    doc.context.enumerateIndirectObjects().forEach(([,obj])=>{
-      if(!(obj instanceof PDFDict))return;
-      const t=obj.get(PDFName.of('Type')),ft=obj.get(PDFName.of('FT'));
-      if((t&&String(t)==='/Sig')||(ft&&String(ft)==='/Sig')||(obj.has(PDFName.of('ByteRange'))&&obj.has(PDFName.of('Contents'))))signed=true;
-    });
+    const signed=pdfSignatureState(doc,PDFName,PDFDict).signed;
     let pdfBytes=await doc.save();
     prog(90,'PDF metadata cleared');
     let warn='Page-level and embedded-file metadata streams are not touched. Not a full forensic clean.';
-    if(signed)warn+=' This PDF has a digital signature. The signature and its signer details are left in place, and this rewrite makes the signature invalid.';
+    if(signed)warn+=' This PDF is digitally signed. A catch-all cleaner cannot reliably strip a signature, so the signature and its signer details are left in place. This rewrite also makes the signature invalid.';
     return {blob:new Blob([pdfBytes],{type:'application/pdf'}),op:'Removed PDF Info dictionary and catalog XMP metadata'+(annots?`; blanked ${annots} annotation author name(s)`:''),warn};
   }
   // Office / ODF (zip-based)
@@ -187,16 +205,21 @@ async function documentClean(f,i){
   let JSZip=await loadJSZip(),zip;
   try{zip=await JSZip.loadAsync(await f.arrayBuffer())}
   catch(err){throw Error('This Office/ODF file could not be read. It may be encrypted, damaged, or not a real Office/ODF file.')}
-  const isMetadataPath=p=>p.startsWith('docProps/')||p.startsWith('customXml/')||p.startsWith('_xmlsignatures/')||p==='meta.xml'||p==='META-INF/documentsignatures.xml'||p==='META-INF/macrosignatures.xml';
+  const isMetadataPath=p=>p.startsWith('docProps/')||p==='meta.xml'||(!keepCustomXml&&p.startsWith('customXml/'));
   const removeKeys=[];
   zip.forEach(path=>{if(isMetadataPath(path))removeKeys.push(path)});
+  const customParts=removeKeys.filter(p=>p.startsWith('customXml/')).length;
+  let customKept=0;
+  if(keepCustomXml)zip.forEach(path=>{if(path.startsWith('customXml/'))customKept++});
+  let signedParts=0;
+  zip.forEach(path=>{if(path.startsWith('_xmlsignatures/')||path==='META-INF/documentsignatures.xml'||path==='META-INF/macrosignatures.xml')signedParts++});
   removeKeys.forEach(k=>zip.remove(k));
   // Removing a part must also remove every package reference to it. A stale
   // relationship or content-type entry can make Office ask to repair the file.
   let refs=0;
   async function dropRefs(path,re){
     if(!zip.file(path))return;
-    const s=await zip.file(path).async('string'),n=s.replace(re,'');
+    const s=await zip.file(path).async('string'),n=s.replace(re,m=>((keepCustomXml&&/customXml/.test(m))||/(?:_xmlsignatures|documentsignatures|macrosignatures)/.test(m))?m:'');
     if(n!==s){refs++;zip.file(path,n)}
   }
   await dropRefs('[Content_Types].xml',/<Override\b[^>]*PartName="(?:[^"]*\/)?(?:docProps|customXml|_xmlsignatures)\/[^"]*"[^>]*\/>/gi);
@@ -219,8 +242,8 @@ async function documentClean(f,i){
     [/^ppt\/authors\.xml$/,/\s(name|initials|userId|providerId)="[^"]*"/g,' $1=""'],
     // Excel: legacy comment author names (<author> element text)
     [/^xl\/comments\d*\.xml$/,/(<author\b[^>]*>)[^<]*(<\/author>)/g,'$1$2'],
-    // Excel: threaded comments (creator / displayName / name / initials)
-    [/^xl\/threadedComments\/[^/]+\.xml$/,/\s(creator|displayName|name|initials)="[^"]*"/g,' $1=""'],
+    // Excel: threaded comments (creator / displayName / name / initials / user and provider IDs)
+    [/^xl\/threadedComments\/[^/]+\.xml$/,/\s(creator|displayName|name|initials|userId|providerId)="[^"]*"/g,' $1=""'],
     // Excel: people list behind threaded comments (names, initials, e-mail-style user IDs)
     [/^xl\/persons\/[^/]+\.xml$/,/\s(displayName|name|initials|userId|providerId)="[^"]*"/g,' $1=""'],
     // Excel: legacy comment shapes keep the author name in VML
@@ -241,11 +264,17 @@ async function documentClean(f,i){
   prog(70,'Repacking clean archive…');
   const outBlob=await zip.generateAsync({type:'blob',mimeType:i[1],compression:'DEFLATE',compressionOptions:{level:6}});
   const done=[];
-  if(removeKeys.length)done.push(`removed ${removeKeys.length} metadata part(s)`);
-  if(blanked)done.push(`blanked author names in ${blanked} part(s)`);
-  if(refs)done.push(`cleared stale package references in ${refs} file(s)`);
+  if(removeKeys.length)done.push(`removed ${removeKeys.length} metadata part${removeKeys.length===1?'':'s'}${customParts?` (including ${customParts} customXml)`:''}`);
+  if(blanked)done.push(`blanked author names in ${blanked} part${blanked===1?'':'s'}`);
+  if(refs)done.push(`cleared stale package references in ${refs} file${refs===1?'':'s'}`);
+  if(customKept)done.push(`kept ${customKept} customXml part${customKept===1?'':'s'} as requested`);
+  if(signedParts)done.push(`kept ${signedParts} signature part${signedParts===1?'':'s'}`);
   const op=done.length?done.join('; ').replace(/^./,c=>c.toUpperCase()):'No metadata parts were found; repacked the file unchanged';
-  return {blob:outBlob,op,warn:'Some application-level metadata may remain in other XML parts.'};
+  let warn='Some application-level metadata may remain in other XML parts.';
+  if(customParts)warn+=` Removed ${customParts} customXml part${customParts===1?'':'s'}. This can break Word content controls or data bindings. If the document misbehaves, use the original and turn on "Keep customXml parts".`;
+  if(customKept)warn+=` Kept ${customKept} customXml part${customKept===1?'':'s'} as requested. They can contain document data and were not cleaned.`;
+  if(signedParts)warn+=` This Office/ODF file contains ${signedParts} signature part${signedParts===1?'':'s'}, so it may be signed. A catch-all cleaner cannot reliably strip a signature, so the signature part${signedParts===1?' is':'s are'} left in place. This rewrite also makes any signature invalid.`;
+  return {blob:outBlob,op,warn};
 }
 async function loadJSZip(){
   if(window.JSZip) return window.JSZip;
@@ -258,15 +287,312 @@ async function loadJSZip(){
   });
 }
 
+// ---- metadata preview ----
+const metaChip=(t,k='info')=>`<span class="metaChip ${k}">${esc(t)}</span>`;
+const metaRow=(k,v,chip='',kind='info')=>`<div class="metaRow"><span class="metaKey">${esc(k)}</span><span class="metaVal">${esc(v==null?'':String(v))}</span>${chip?metaChip(chip,kind):''}</div>`;
+const metaGroup=(title,rows,note='')=>`<div class="metaGroup"><h3>${esc(title)}</h3><div class="metaRows">${rows||'<p class="metaEmpty">None found.</p>'}</div>${note?`<p class="metaNote">${esc(note)}</p>`:''}</div>`;
+const cleanText=s=>String(s??'').replace(/\s+/g,' ').trim().slice(0,300);
+const xmlText=s=>String(s??'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+function resetMeta(){metaToken++;$('#metaStatus').textContent='No file selected';$('#metaFile').innerHTML='';$('#metaPickWrap').classList.add('hidden');$('#metaBody').innerHTML='<p class="metaEmpty">Select a file to see its metadata.</p>'}
+function updateMetaPicker(index){const sel=$('#metaFile');sel.innerHTML=chosen.map((f,n)=>`<option value="${n}">${esc(f.name)}${info(f)?'':' (unsupported)'}</option>`).join('');$('#metaPickWrap').classList.toggle('hidden',chosen.length<2);if(index!=null)sel.value=String(index)}
+async function scanMeta(index){
+  const f=chosen[index];if(!f)return;
+  const token=++metaToken,i=info(f);
+  $('#metaStatus').textContent='Reading locally…';$('#metaBody').innerHTML='<p class="metaEmpty">Reading metadata in this tab…</p>';
+  try{
+    let html;
+    if(!i)html=metaGroup('Unsupported file',metaRow('File',f.name),'This file type is not supported, so no metadata preview is available.');
+    else if(i[0]==='image')html=await previewImage(f,i);
+    else html=await previewDocument(f,i);
+    if(token!==metaToken)return;
+    $('#metaStatus').textContent='Preview only — not cleaned';$('#metaBody').innerHTML=html;
+  }catch(e){
+    if(token!==metaToken)return;
+    $('#metaStatus').textContent='Preview unavailable';$('#metaBody').innerHTML=metaGroup('Preview unavailable',metaRow('File',f.name),cleanText(e.message||String(e)));
+  }
+}
+
+function exifFields(tiff){
+  const out=[],seen=new Set(),visited=new Set();
+  try{
+    if(tiff.length<8)return out;
+    const le=tiff[0]===0x49&&tiff[1]===0x49;
+    if(!le&&!(tiff[0]===0x4D&&tiff[1]===0x4D))return out;
+    const dv=new DataView(tiff.buffer,tiff.byteOffset,tiff.byteLength);
+    const u16=o=>dv.getUint16(o,le),u32=o=>dv.getUint32(o,le),i32=o=>dv.getInt32(o,le);
+    if(u16(2)!==42)return out;
+    const add=(k,v)=>{k=cleanText(k);v=cleanText(v);if(k&&v&&!seen.has(k)&&out.length<30){seen.add(k);out.push({key:k,value:v})}};
+    const ascii=(o,n)=>{let s='';n=Math.min(n,400);for(let i=0;i<n&&o+i<tiff.length;i++){if(!tiff[o+i])break;s+=String.fromCharCode(tiff[o+i])}return s};
+    const vals=(type,count,off)=>{
+      const size={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8}[type];if(!size||!count||count>1000)return null;
+      if(off<0||off+size*count>tiff.length)return null;
+      if(type===2)return ascii(off,count);
+      const a=[];
+      for(let i=0;i<count;i++){const o=off+i*size;if(type===1||type===7)a.push(tiff[o]);else if(type===3)a.push(u16(o));else if(type===4)a.push(u32(o));else if(type===5)a.push({n:u32(o),d:u32(o+4)});else if(type===9)a.push(i32(o));else if(type===10)a.push({n:i32(o),d:i32(o+4)})}
+      return a;
+    };
+    const num=x=>x&&typeof x==='object'?x.d?x.n/x.d:0:x;
+    const fmt=v=>Array.isArray(v)?v.map(num).join(', '):v;
+    const dms=a=>{if(!Array.isArray(a)||a.length!==3)return'';const d=num(a[0]),m=num(a[1]),s=num(a[2]);return Number.isFinite(d)?(d+m/60+s/3600).toFixed(5):''};
+    const gps={};
+    const ifd0={0x010F:'Camera make',0x0110:'Camera model',0x0112:'Orientation',0x0131:'Software',0x0132:'Modified',0x013B:'Artist',0x8298:'Copyright'};
+    const exifTags={0x9003:'Taken',0x9004:'Digitized',0xA430:'Camera owner',0xA431:'Body serial',0xA433:'Lens make',0xA434:'Lens model',0xA435:'Lens serial'};
+    const orient={1:'Normal',2:'Mirrored',3:'Rotated 180°',4:'Mirrored vertically',5:'Mirrored and rotated',6:'Rotated 90° clockwise',7:'Mirrored and rotated',8:'Rotated 90° counter-clockwise'};
+    function readIfd(off,kind,depth=0){
+      if(depth>2||off<8||off+2>tiff.length||visited.has(kind+off))return;visited.add(kind+off);
+      const n=u16(off);if(n>200)return;
+      for(let i=0;i<n;i++){
+        const e=off+2+i*12;if(e+12>tiff.length)break;
+        const tag=u16(e),type=u16(e+2),count=u32(e+4),size={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8}[type];
+        if(!size||!count||count>1000)continue;
+        const total=size*count;if(total>tiff.length)continue;
+        let vo=e+8;if(total>4){vo=u32(e+8);if(vo<0||vo+total>tiff.length)continue}
+        if(kind==='ifd0'&&tag===0x8769){readIfd(u32(vo),'exif',depth+1);continue}
+        if(kind==='ifd0'&&tag===0x8825){readIfd(u32(vo),'gps',depth+1);continue}
+        const v=vals(type,count,vo);if(v==null)continue;
+        if(kind==='ifd0'){const name=ifd0[tag];if(name)add(name,tag===0x0112?(orient[v]||fmt(v)):fmt(v))}
+        else if(kind==='exif'){const name=exifTags[tag];if(name)add(name,fmt(v))}
+        else if(kind==='gps'){if(tag===1)gps.latRef=v;else if(tag===2)gps.lat=v;else if(tag===3)gps.lonRef=v;else if(tag===4)gps.lon=v;else if(tag===5)gps.altRef=v;else if(tag===6)gps.alt=v;else if(tag===7)gps.time=v;else if(tag===29)gps.date=v}
+      }
+    }
+    readIfd(u32(4),'ifd0');
+    if(gps.lat)add('GPS latitude',dms(gps.lat)+(gps.latRef?' '+cleanText(gps.latRef):''));
+    if(gps.lon)add('GPS longitude',dms(gps.lon)+(gps.lonRef?' '+cleanText(gps.lonRef):''));
+    if(gps.alt)add('GPS altitude',fmt(gps.alt)+(gps.altRef&&gps.altRef[0]===1?' (below sea level)':''));
+    if(gps.date)add('GPS date',fmt(gps.date));
+    if(gps.time&&Array.isArray(gps.time)&&gps.time.length===3)add('GPS time',gps.time.map(x=>String(Math.round(num(x))).padStart(2,'0')).join(':'));
+  }catch(err){}
+  return out;
+}
+
+async function readImageMeta(f,e){
+  const buf=new Uint8Array(await f.slice(0,8*1024*1024).arrayBuffer());
+  let exif=null,xmp=false,iptc=false,icc=false;const texts=[];
+  if(e==='jpg'||e==='jpeg'){
+    if(buf[0]!==0xFF||buf[1]!==0xD8)return {fields:[]};
+    let p=2;
+    while(p+4<=buf.length){
+      if(buf[p]!==0xFF){p++;continue}
+      const m=buf[p+1];p+=2;
+      if(m===0xD8||m===0x01||(m>=0xD0&&m<=0xD7))continue;
+      if(m===0xDA||m===0xD9)break;
+      const len=(buf[p]<<8)|buf[p+1];if(len<2||p+len>buf.length)break;
+      const d=buf.subarray(p+2,p+len);
+      if(m===0xE1){
+        if(d[0]===0x45&&d[1]===0x78&&d[2]===0x69&&d[3]===0x66&&d[4]===0){if(!exif)exif=d.subarray(6)}
+        else if(d.length>28&&new TextDecoder().decode(d.subarray(0,29)).startsWith('http://ns.adobe.com/xap/1.0/'))xmp=true;
+      }else if(m===0xE2&&d.length>11&&new TextDecoder().decode(d.subarray(0,12)).startsWith('ICC_PROFILE'))icc=true;
+      else if(m===0xED)iptc=true;
+      p+=len;
+    }
+  }else if(e==='png'){
+    let p=8;
+    while(p+12<=buf.length){
+      const len=((buf[p]<<24)|(buf[p+1]<<16)|(buf[p+2]<<8)|buf[p+3])>>>0,type=String.fromCharCode(buf[p+4],buf[p+5],buf[p+6],buf[p+7]);
+      if(p+12+len>buf.length)break;
+      const d=buf.subarray(p+8,p+8+len);
+      if(type==='eXIf'){if(!exif)exif=d}
+      else if(type==='iCCP')icc=true;
+      else if(type==='tEXt'||type==='iTXt'||type==='zTXt'){
+        const zero=d.indexOf(0);
+        if(zero>0){
+          const key=String.fromCharCode(...d.subarray(0,zero));
+          if(key==='XML:com.adobe.xmp')xmp=true;
+          else if(type==='tEXt')texts.push({key,value:new TextDecoder('latin1').decode(d.subarray(zero+1))});
+          else if(type==='iTXt'){
+            const flag=d[zero+1];let q=zero+3;const langEnd=d.indexOf(0,q);
+            if(langEnd>0){q=langEnd+1;const transEnd=d.indexOf(0,q);if(transEnd>0){q=transEnd+1;texts.push({key,value:flag===0?new TextDecoder().decode(d.subarray(q)):'(compressed text)'})}}
+          }else texts.push({key,value:'(compressed text)'});
+        }
+      }
+      p+=12+len;if(type==='IEND')break;
+    }
+  }else if(e==='webp'){
+    if(String.fromCharCode(...buf.subarray(0,4))!=='RIFF'||String.fromCharCode(...buf.subarray(8,12))!=='WEBP')return {fields:[]};
+    let p=12;
+    while(p+8<=buf.length){
+      const type=String.fromCharCode(...buf.subarray(p,p+4)),len=(buf[p+4]|(buf[p+5]<<8)|(buf[p+6]<<16)|(buf[p+7]<<24))>>>0;
+      if(p+8+len>buf.length)break;
+      const d=buf.subarray(p+8,p+8+len);
+      if(type==='EXIF'){if(!exif)exif=d}
+      else if(type==='XMP ')xmp=true;
+      else if(type==='ICCP')icc=true;
+      p+=8+len+(len&1);
+    }
+  }else return {fields:[]};
+  const fields=[];
+  if(exif){if(exif[0]===0x45&&exif[1]===0x78&&exif[2]===0x69&&exif[3]===0x66)exif=exif.subarray(6);fields.push(...exifFields(exif))}
+  if(xmp)fields.push({key:'XMP packet',value:'Present'});
+  if(iptc)fields.push({key:'IPTC block',value:'Present'});
+  if(icc)fields.push({key:'ICC colour profile',value:'Present'});
+  const seen=new Set(fields.map(x=>x.key));
+  for(const t of texts){const k=cleanText(t.key),v=cleanText(t.value);if(k&&v&&!seen.has(k)&&fields.length<40){seen.add(k);fields.push({key:k,value:v})}}
+  const more=fields.length-30;
+  if(more>0){fields.splice(30);fields.push({key:'More',value:`${more} more field(s) not shown`})}
+  return {fields};
+}
+
+async function previewImage(f,i){
+  const e=ext(f.name);let dims='Not read',alpha='Not checked',fileNote='';
+  if(e==='heic'||e==='heif'){dims='Not read in preview';fileNote='HEIC is converted to PNG by the cleaner. HEIC metadata and alpha are not parsed in this preview.'}
+  else{
+    try{
+      const bm=await createImageBitmap(f,{imageOrientation:'from-image'});dims=`${bm.width} × ${bm.height}`;
+      if(i[1]!=='image/jpeg'){const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const x=c.getContext('2d',{alpha:true});x.drawImage(bm,0,0);alpha=hasTransparency(x,c.width,c.height)?'Found':'None found';c.width=c.height=1}
+      else alpha='JPEG has no alpha channel';
+      bm.close();
+    }catch(err){dims='Could not decode';alpha='Not checked'}
+  }
+  let animated=false;
+  if(e==='png'||e==='webp'){try{animated=await isAnimated(f,e)}catch(_){}}
+  if(animated)fileNote='Animated PNG/WebP is not supported by the cleaner. The preview shows the first frame.';
+  let fileRows=metaRow('File',f.name)+metaRow('Type',i[2])+metaRow('Size',bytes(f.size))+metaRow('Dimensions',dims);
+  if(e==='png'||e==='webp')fileRows+=metaRow('Animation',animated?'Animated':'Static',animated?'not supported':'',animated?'info':'');
+  if(alpha==='Found')fileRows+=metaRow('Transparency','Found','kept','keep');
+  else if(alpha==='None found')fileRows+=metaRow('Transparency','None found');
+  else fileRows+=metaRow('Transparency',alpha);
+  let metaRows='';
+  if(e!=='heic'&&e!=='heif'){try{const md=await readImageMeta(f,e);metaRows=md.fields.map(x=>metaRow(x.key,x.value,'removes','remove')).join('')}catch(err){}}
+  const note=e==='heic'||e==='heif'?'HEIC metadata is not parsed in the preview. The cleaner converts the file to PNG.':'The cleaner redraws the pixels, so common EXIF, XMP, IPTC and PNG text fields are not copied. This is a common-field preview, not a full audit.';
+  return metaGroup('File',fileRows,fileNote)+metaGroup('Embedded metadata',metaRows,note);
+}
+
+function xmlProps(xml){
+  const rows=[],seen=new Set();
+  if(!xml)return rows;
+  let doc;try{doc=new DOMParser().parseFromString(xml,'application/xml')}catch(_){return rows}
+  if(doc.querySelector('parsererror'))return rows;
+  const map={title:'Title',subject:'Subject',creator:'Author',lastModifiedBy:'Last modified by',created:'Created',modified:'Modified',description:'Description',keywords:'Keywords',category:'Category',contentStatus:'Status',identifier:'Identifier',language:'Language',version:'Version',revision:'Revision','initial-creator':'Initial author',generator:'Generator','creation-date':'Created',date:'Modified','editing-duration':'Editing duration','editing-cycles':'Editing cycles',Application:'Application',AppVersion:'App version',Company:'Company',Manager:'Manager',Template:'Template',TotalTime:'Total time',Pages:'Pages',Words:'Words',Characters:'Characters',Paragraphs:'Paragraphs',Lines:'Lines',DocSecurity:'Document security',ScaleCrop:'Scale crop',SharedDoc:'Shared document',HyperlinksChanged:'Hyperlinks changed',LinksUpToDate:'Links up to date'};
+  for(const el of doc.getElementsByTagName('*')){
+    if(rows.length>=40)break;
+    const name=el.localName;
+    if(name==='user-defined'||name==='property'){
+      const key=el.getAttribute('meta:name')||el.getAttribute('name')||'Custom',val=cleanText(el.textContent);
+      if(val&&!seen.has('Custom: '+key)){seen.add('Custom: '+key);rows.push({key:'Custom: '+key,value:val})}
+      continue;
+    }
+    const label=map[name];if(!label)continue;
+    const val=cleanText(el.textContent);if(val&&!seen.has(label)){seen.add(label);rows.push({key:label,value:val})}
+    if(rows.length>=40)break;
+  }
+  return rows;
+}
+
+async function previewOffice(f,i){
+  let JSZip;try{JSZip=await loadJSZip()}catch(err){throw Error('The zip library could not be loaded, so Office/ODF metadata cannot be previewed.')}
+  let z;try{z=await JSZip.loadAsync(await f.arrayBuffer())}catch(err){throw Error('This Office/ODF file could not be read for preview. It may be encrypted or damaged.')}
+  const names=[];z.forEach(p=>names.push(p));
+  const e=ext(f.name),odf=['odt','ods','odp'].includes(e);
+  const read=async p=>z.file(p)?z.file(p).async('string'):'';
+  let propRows='',propCount=0;const propSeen=new Set();
+  const addProps=xml=>{for(const x of xmlProps(xml)){if(propSeen.has(x.key)||propCount>=40)continue;propSeen.add(x.key);propCount++;propRows+=metaRow(x.key,x.value,'removes','remove')}};
+  if(odf)addProps(await read('meta.xml'));
+  else for(const p of ['docProps/core.xml','docProps/app.xml','docProps/custom.xml'])addProps(await read(p));
+  if(propCount>=40)propRows+=metaRow('More','Showing up to 40 properties');
+  const authors=[];const seenAuthors=new Set();
+  const authorLabel=k=>k==='initials'?'Initials':k==='displayName'?'Display name':k==='userId'?'User ID':k==='providerId'?'Provider ID':'Author';
+  const add=(v,label='Author')=>{const t=cleanText(xmlText(v));if(!t)return;const k=label+'\0'+t;if(seenAuthors.has(k))return;seenAuthors.add(k);authors.push({label,value:t})};
+  if(odf){
+    for(const p of ['content.xml','settings.xml']){const xml=await read(p);for(const m of xml.matchAll(/<dc:creator\b[^>]*>([^<]*)<\/dc:creator>/g))add(m[1])}
+  }else{
+    for(const p of names.filter(p=>/^word\/[^/]+\.xml$/i.test(p)&&!/^word\/people\.xml$/i.test(p))){const xml=await read(p);for(const m of xml.matchAll(/\sw:(author|initials)="([^"]*)"/g))add(m[2],authorLabel(m[1]))}
+    for(const p of names.filter(p=>/^word\/people\.xml$/i.test(p))){const xml=await read(p);for(const m of xml.matchAll(/\sw15:author="([^"]*)"/g))add(m[1])}
+    for(const p of names.filter(p=>/^ppt\/comments\/[^/]+\.xml$/i.test(p))){const xml=await read(p);for(const m of xml.matchAll(/\s(author|initials)="([^"]*)"/g))add(m[2],authorLabel(m[1]))}
+    for(const p of names.filter(p=>/^ppt\/commentAuthors\.xml$/i.test(p))){const xml=await read(p);for(const m of xml.matchAll(/\s(name|initials)="([^"]*)"/g))add(m[2],authorLabel(m[1]))}
+    for(const p of names.filter(p=>/^ppt\/authors\.xml$/i.test(p))){const xml=await read(p);for(const m of xml.matchAll(/\s(name|initials|userId|providerId)="([^"]*)"/g))add(m[2],authorLabel(m[1]))}
+    for(const p of names.filter(p=>/^xl\/(?:comments\d*\.xml|threadedComments\/[^/]+\.xml|persons\/[^/]+\.xml|drawings\/[^/]+\.vml)$/i.test(p))){
+      const xml=await read(p);
+      if(/\.vml$/i.test(p)){for(const m of xml.matchAll(/<x:Author>\s*<x:Name\b[^>]*>([^<]*)<\/x:Name>\s*<\/x:Author>/gi))add(m[1],'Shape author')}
+      else if(/comments\d*\.xml$/i.test(p)){for(const m of xml.matchAll(/<author\b[^>]*>([^<]*)<\/author>/gi))add(m[1])}
+      else for(const m of xml.matchAll(/\s(creator|displayName|name|initials|userId|providerId)="([^"]*)"/g))add(m[2],authorLabel(m[1]));
+    }
+  }
+  const custom=names.filter(p=>p.startsWith('customXml/'));
+  const keep=$('#keepCustomXml').checked;
+  let customRows=custom.slice(0,12).map(p=>metaRow('customXml file',p,keep?'kept':'removes',keep?'keep':'remove')).join('');
+  if(custom.length>12)customRows+=metaRow('More',`${custom.length-12} more file(s)`);
+  let authorRows=authors.slice(0,12).map(a=>metaRow(a.label,a.value,'blanks','remove')).join('');
+  if(authors.length>12)authorRows+=metaRow('More',`${authors.length-12} more author field(s)`);
+  const sigs=names.filter(p=>p.startsWith('_xmlsignatures/')||p==='META-INF/documentsignatures.xml'||p==='META-INF/macrosignatures.xml');
+  const sigRows=sigs.slice(0,12).map(p=>metaRow('Signature part',p,'kept','keep')).join('')+(sigs.length>12?metaRow('More',`${sigs.length-12} more part(s)`):'');
+  const groups=[
+    metaGroup('File',metaRow('File',f.name)+metaRow('Type',i[2])+metaRow('Size',bytes(f.size))+metaRow('Package',odf?'OpenDocument':'Office Open XML')+metaRow('Parts',String(names.length))),
+    metaGroup('Document properties',propRows,odf?'The cleaner removes ODF meta.xml.':'The cleaner removes docProps.'),
+    metaGroup('Comment and change authors',authorRows,'The cleaner blanks these author fields in comments, tracked changes and people lists.'),
+    metaGroup('customXml',customRows,custom.length?(keep?'The keep option is on. These parts stay and may contain document data.':'The cleaner removes these parts. This can break content controls or data bindings.'):''),
+    metaGroup('Signature parts',sigRows,sigs.length?'Signature parts are kept. The rewrite makes any signature invalid.':'')
+  ];
+  return groups.join('')+'<p class="metaNote">This preview shows common properties and author names. Some application-level metadata may remain in other XML parts.</p>';
+}
+
+function pdfSignatureState(doc,PDFName,PDFDict){
+  let signed=false,field=false;
+  doc.context.enumerateIndirectObjects().forEach(([,obj])=>{
+    if(!(obj instanceof PDFDict))return;
+    const t=obj.get(PDFName.of('Type')),ft=obj.get(PDFName.of('FT')),sigValue=obj.has(PDFName.of('ByteRange'))&&obj.has(PDFName.of('Contents'));
+    if(ft&&String(ft)==='/Sig')field=true;
+    if((t&&String(t)==='/Sig'&&sigValue)||(ft&&String(ft)==='/Sig'&&obj.has(PDFName.of('V')))||sigValue)signed=true;
+  });
+  return {signed,field};
+}
+
+async function previewPdf(f){
+  const {PDFDocument,PDFName,PDFDict,PDFArray}=await import('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.esm.min.js');
+  let doc;try{doc=await PDFDocument.load(await f.arrayBuffer(),{updateMetadata:false})}
+  catch(err){throw Error(/encrypt/i.test(err&&err.message||'')?'This PDF is encrypted, so its metadata cannot be previewed.':'This PDF could not be read for preview.')}
+  if(!doc.catalog||typeof doc.catalog.delete!=='function')throw Error('This PDF could not be parsed (missing or damaged internal structure).');
+  const pages=doc.getPages().length;
+  let infoRows='',count=0;
+  const info=doc.getInfoDict();
+  info.keys().sort((a,b)=>String(a).localeCompare(String(b))).forEach(k=>{
+    if(count>=40)return;
+    try{
+      const v=doc.context.lookup(info.get(k));if(v==null)return;
+      let text;try{text=v.decodeText?v.decodeText():String(v).replace(/^\//,'')}catch(_){text=String(v)}
+      infoRows+=metaRow(String(k).replace(/^\//,''),cleanText(text),'removes','remove');count++;
+    }catch(_){}
+  });
+  if(count>=40)infoRows+=metaRow('More','Showing up to 40 entries');
+  let annots=[],annotSeen=new Set(),annotMore=0;
+  doc.getPages().forEach(page=>{
+    const list=page.node.get(PDFName.of('Annots'));if(!(list instanceof PDFArray))return;
+    for(let i=0;i<list.size();i++){
+      const a=doc.context.lookup(list.get(i));if(!(a instanceof PDFDict))continue;
+      const sub=a.get(PDFName.of('Subtype'));if(sub&&String(sub)==='/Widget')continue;
+      if(!a.has(PDFName.of('T')))continue;
+      try{const t=doc.context.lookup(a.get(PDFName.of('T')));let name=t&&t.decodeText?t.decodeText():String(t);name=cleanText(name);if(name&&!annotSeen.has(name)){annotSeen.add(name);if(annots.length<12)annots.push(name);else annotMore++}}catch(_){}
+    }
+  });
+  const xmp=doc.catalog.get(PDFName.of('Metadata')),sig=pdfSignatureState(doc,PDFName,PDFDict);
+  const sigRows=(sig.signed?metaRow('Digital signature','Found','kept','keep'):'')+(sig.field&&!sig.signed?metaRow('Signature field','Found, no signature value','kept','keep'):'');
+  const annotRows=annots.map(n=>metaRow('Author',n,'blanks','remove')).join('')+(annotMore?metaRow('More',`${annotMore} more author(s)`):'');
+  const sigNote=sig.signed?'Signature data is not removed. The rewrite makes any signature invalid.':(sig.field?'A signature field exists but has no signature value. This is not treated as signed.':'');
+  const groups=[
+    metaGroup('File',metaRow('File',f.name)+metaRow('Type','PDF document')+metaRow('Size',bytes(f.size))+metaRow('Pages',String(pages))),
+    metaGroup('Document info',infoRows,'The cleaner removes every entry in the Info dictionary.'),
+    metaGroup('XMP',xmp?metaRow('Document-level XMP','Present','removes','remove'):'','The cleaner deletes the catalog-level XMP stream.'),
+    metaGroup('Comment authors',annotRows,'The cleaner blanks the author on review comments and markup annotations.'),
+    metaGroup('Signatures',sigRows,sigNote)
+  ];
+  return groups.join('')+'<p class="metaNote">This preview checks the Info dictionary, XMP, comment authors and signatures. Page-level metadata and embedded files are not checked.</p>';
+}
+
+async function previewDocument(f,i){return ext(f.name)==='pdf'?previewPdf(f):previewOffice(f,i)}
+
 // ---- main clean action ----
 clean.onclick=async()=>{
   const list=chosen.filter(info);
-  if(!list.length)return;clean.disabled=true;discard();$('#log').textContent='';
-  const skipped=chosen.filter(f=>!info(f)), results=[], failures=[], used=new Set(), total=list.length, useHash=$('#hash').checked, currentMode=mode();
+  if(!list.length)return;
+  const skipped=chosen.filter(f=>!info(f)), results=[], failures=[], used=new Set(), total=list.length, useHash=$('#hash').checked, currentMode=mode(), keepCustomXml=$('#keepCustomXml').checked;
+  cancelRequested=false;
   try{
+    processing=true;clean.disabled=true;$('#clear').disabled=true;$('#pick').disabled=true;discard();$('#log').textContent='';
+    $('#cancelBatch').classList.toggle('hidden',total<2);$('#cancelBatch').disabled=false;$('#cancelBatch').textContent='Cancel batch';
     prog(2,'Starting locally…');
+    let stoppedEarly=false;
     // Every file is processed on its own, one after another; nothing is shared between files
     for(let n=0;n<total;n++){
+      if(cancelRequested){stoppedEarly=true;log(`Cancel requested. Stopped before file ${n+1} of ${total}.`);break;}
       const f=list[n],i=info(f);
       pBase=n/total*100;pSpan=100/total;pPrefix=total>1?`File ${n+1} of ${total}: `:'';
       try{
@@ -274,7 +600,7 @@ clean.onclick=async()=>{
         if(useHash)ih=await hash(f);
         let r;
         if(i[0]==='image') r=await imageClean(f,i);
-        else if(i[0]==='document') r=await documentClean(f,i);
+        else if(i[0]==='document') r=await documentClean(f,i,keepCustomXml);
         else throw new Error('Unsupported file type.');
         // Name after cleaning, so the extension follows the real output type
         const name=uniq(used,retain()?retainedName(f,r.blob.type):randomName()+'.'+outputExt(f,r.blob.type));
@@ -286,8 +612,23 @@ clean.onclick=async()=>{
       }
     }
     pBase=0;pSpan=100;pPrefix='';
+    const processed=results.length+failures.length;
     skipped.forEach(f=>failures.push({f,msg:'Unsupported file type.'}));
-    if(!results.length)throw new Error(failures.map(x=>`${x.f.name}: ${x.msg}`).join('\n')||'Nothing could be cleaned.');
+    if(!results.length){
+      if(stoppedEarly){
+        $('#resultTitle').textContent='Batch cancelled';
+        $('#resultSub').textContent='No files were cleaned.';
+        $('#details').innerHTML='';
+        const notes=failures.length?failures.map(x=>`${x.f.name}: ${x.msg}`).join('\n'):'';
+        $('#warning').textContent='The batch stopped before any file finished. Original files are unchanged.'+(notes?'\n\n'+notes:'');
+        $('#warning').classList.remove('hidden');
+        $('#download').removeAttribute('href');$('#download').classList.add('hidden');
+        $('#result').classList.remove('hidden');
+        prog(0,'Cancelled');
+        return;
+      }
+      throw new Error(failures.map(x=>`${x.f.name}: ${x.msg}`).join('\n')||'Nothing could be cleaned.');
+    }
     let blob,name;
     if(results.length===1){
       blob=results[0].r.blob;name=results[0].name;
@@ -302,8 +643,9 @@ clean.onclick=async()=>{
     outUrl=URL.createObjectURL(blob);outBlob=blob;outName=name;
     $('#download').href=outUrl;$('#download').download=name;$('#download').classList.remove('hidden');
     $('#download').textContent=results.length>1?`Download zip (${results.length} files)`:'Download cleaned file';
-    $('#resultTitle').textContent='Processed locally';
-    $('#resultSub').textContent=(results.length>1?`${results.length} files packed into `:'Ready as ')+name;
+    const cancelled=stoppedEarly;
+    $('#resultTitle').textContent=cancelled?'Batch cancelled':'Processed locally';
+    $('#resultSub').textContent=cancelled?(results.length>1?`${results.length} completed files packed into ${name}`:`One completed file ready as ${name}`):(results.length>1?`${results.length} files packed into ${name}`:`Ready as ${name}`);
     let rows;
     if(results.length===1){
       const x=results[0];
@@ -318,9 +660,10 @@ clean.onclick=async()=>{
     }
     $('#details').innerHTML=rows.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('');
     const warns=[...new Set(results.map(x=>x.r.warn).filter(Boolean))];
+    if(cancelled)warns.push(`Cancelled after ${processed} of ${total} supported files. Only completed files are included.`);
     if(failures.length)warns.push('Not cleaned and not included:\n'+failures.map(x=>`${x.f.name}: ${x.msg}`).join('\n'));
     $('#warning').textContent=warns.join('\n\n');$('#warning').classList.toggle('hidden',!warns.length);
-    prog(100,'Complete');$('#result').classList.remove('hidden');$('#result').scrollIntoView({behavior:'smooth'})
+    prog(cancelled?Math.round(processed/total*100):100,cancelled?'Cancelled':'Complete');$('#result').classList.remove('hidden');$('#result').scrollIntoView({behavior:'smooth'})
   }catch(e){
     pBase=0;pSpan=100;pPrefix='';
     prog(0,'Could not clean '+(total>1?'these files':'this file'));
@@ -330,10 +673,11 @@ clean.onclick=async()=>{
     $('#warning').textContent=e.message;$('#warning').classList.remove('hidden');
     $('#download').removeAttribute('href');$('#download').classList.add('hidden');$('#result').classList.remove('hidden');
     log('ERROR: '+e.message)
-  }finally{clean.disabled=false}
+  }finally{processing=false;clean.disabled=!chosen.some(info);$('#clear').disabled=false;$('#pick').disabled=false;cancelRequested=false;$('#cancelBatch').classList.add('hidden');$('#cancelBatch').disabled=false;$('#cancelBatch').textContent='Cancel batch'}
 };
+$('#cancelBatch').onclick=()=>{if(cancelRequested)return;cancelRequested=true;$('#cancelBatch').disabled=true;$('#cancelBatch').textContent='Cancelling…';log('Cancel requested. The current file will finish first.')};
 
-$('#clear').onclick=()=>{pick.value='';setFiles([]);$('#progressCard').classList.add('hidden');discard();preview()};
+$('#clear').onclick=()=>{if(processing)return;pick.value='';setFiles([]);$('#progressCard').classList.add('hidden')};
 $('#discard').onclick=discard;
 // In the Median app, save via the bridge with the real filename instead of the anchor.
 $('#download').addEventListener('click',e=>{if(inMedian&&outBlob&&outName){e.preventDefault();saveBlob(outBlob,outName)}});
