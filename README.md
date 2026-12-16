@@ -64,6 +64,6 @@ Not supported by either tool: DNG/RAW, GIF, APNG, animated WebP, video, audio, a
 
 Apache License 2.0. See LICENSE.
 
-## Android app (OUTDATED, is the previous model that may lack some current features).
+## Android app
 
-My latest release includes an Android apk for installing and running this tool locally as an app. It is only self/debug signed, so it will trip Android warnings. It is safe however, it is the same code here, just deployed by Median. Unfortunately it will have to have internet because it pulls from this page. This is due to the limitations of how it was built. If you really needed to work offline you can just download the raw HTML elements from the source code. Note that HEIC conversion, PDF cleaning, and Office/ODF cleaning load their libraries from a CDN the first time they are used, so those need a connection even when the HTML file is saved locally.
+My latest release includes an Android apk for installing and running this tool locally as an app. It is only self/debug signed, so it will trip Android warnings.
